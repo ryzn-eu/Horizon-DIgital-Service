@@ -2,365 +2,411 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Horizon Digital Services | Legal & Compliance Hub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Horizon Digital Services | Master Legal & Compliance Hub</title>
     <style>
         :root {
-            --primary-bg: #f8f9fa;
-            --surface-bg: #ffffff;
-            --text-primary: #202124;
-            --text-secondary: #5f6368;
-            --brand-blue: #1a73e8;
-            --brand-blue-dark: #174ea6;
-            --border: #dadce0;
-            --sidebar-width: 320px;
-            --header-height: 64px;
-            --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --bg-color: #f0f2f5;
+            --surface: #ffffff;
+            --text-main: #1a1a1a;
+            --text-muted: #4a4a4a;
+            --primary: #0056b3;
+            --primary-light: #e6f0fa;
+            --border: #cce0ff;
+            --sidebar-width: 340px;
+            --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-main); }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-stack); }
 
-        body {
-            background-color: var(--primary-bg);
-            color: var(--text-primary);
-            line-height: 1.7;
-            display: flex;
-            flex-direction: column;
+        body { 
+            background-color: var(--bg-color); 
+            color: var(--text-main); 
+            display: flex; 
+            flex-direction: column; 
             min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
         }
 
         header {
-            position: fixed;
-            top: 0; left: 0; right: 0;
-            height: var(--header-height);
-            background: var(--surface-bg);
-            border-bottom: 1px solid var(--border);
+            background: var(--surface);
+            height: 70px;
+            border-bottom: 2px solid var(--border);
             display: flex;
             align-items: center;
             justify-content: space-between;
             padding: 0 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
             z-index: 1000;
-            box-shadow: 0 1px 2px 0 rgba(60,64,67,0.1);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
         }
 
-        .brand { font-size: 1.25rem; color: var(--text-secondary); }
-        .brand strong { color: var(--text-primary); font-weight: 700; }
+        .logo { font-size: 1.3rem; font-weight: 500; color: var(--text-muted); }
+        .logo strong { color: var(--text-main); font-weight: 800; letter-spacing: -0.5px; }
 
-        .app-container {
-            display: flex;
-            margin-top: var(--header-height);
-            flex: 1;
+        .lang-selector select {
+            padding: 10px 16px;
+            border-radius: 6px;
+            border: 1px solid var(--primary);
+            background: var(--surface);
+            color: var(--text-main);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .lang-selector select:hover { background: var(--primary-light); }
+
+        .layout { 
+            display: flex; 
+            margin-top: 70px; 
+            flex: 1; 
+            width: 100%;
         }
 
         .sidebar {
             width: var(--sidebar-width);
-            position: fixed;
-            top: var(--header-height);
-            bottom: 0;
-            left: 0;
-            background: var(--surface-bg);
+            background: var(--surface);
             border-right: 1px solid var(--border);
+            position: fixed;
+            height: calc(100vh - 70px);
             overflow-y: auto;
-            padding: 24px 0;
+            padding: 30px 0;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.02);
         }
 
-        .nav-list { list-style: none; }
-        .nav-item a {
-            display: block;
-            padding: 12px 24px;
-            color: var(--text-secondary);
-            font-size: 0.88rem;
-            font-weight: 500;
-            text-decoration: none;
-            border-left: 4px solid transparent;
+        .nav-item {
+            padding: 14px 30px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-left: 5px solid transparent;
             transition: all 0.2s;
+            line-height: 1.3;
         }
-        .nav-item a:hover { background: #f1f3f4; color: var(--text-primary); }
-        .nav-item a.active { background: #e8f0fe; color: var(--brand-blue); border-left-color: var(--brand-blue); }
 
-        .main-content {
+        .nav-item:hover { background: var(--bg-color); color: var(--primary); }
+        .nav-item.active { background: var(--primary-light); color: var(--primary); border-left-color: var(--primary); }
+
+        .content {
             margin-left: var(--sidebar-width);
-            padding: 40px 48px;
-            flex: 1;
-            max-width: 1250px;
-        }
-
-        .banner {
-            background: var(--surface-bg);
-            border: 1px solid var(--border);
-            border-top: 4px solid var(--brand-blue);
-            border-radius: 8px;
-            padding: 32px;
-            margin-bottom: 40px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-        }
-
-        .banner h2 { font-size: 1.4rem; margin-bottom: 24px; color: var(--text-primary); }
-
-        .updates-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-            gap: 24px;
-        }
-
-        .update-card {
-            background: var(--primary-bg);
-            border: 1px solid var(--border);
-            padding: 24px;
-            border-radius: 8px;
-        }
-
-        .update-card h3 {
-            font-size: 1.1rem;
-            color: var(--brand-blue);
-            margin-bottom: 12px;
+            padding: 50px;
+            width: calc(100% - var(--sidebar-width));
             display: flex;
-            justify-content: space-between;
-            align-items: center;
+            justify-content: center;
+        }
+        
+        .content-inner {
+            max-width: 1200px;
+            width: 100%;
         }
 
-        .badge {
-            background: #e8f0fe;
-            color: var(--brand-blue-dark);
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-size: 0.75rem;
-            font-weight: 700;
+        /* Banner Styles */
+        .updates-banner {
+            background: var(--surface);
+            border: 1px solid var(--primary);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: 0 8px 16px rgba(0,86,179,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .updates-banner::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 6px; background: var(--primary);
         }
 
-        .update-card p { font-size: 0.92rem; color: var(--text-secondary); text-align: justify; line-height: 1.6; }
+        .updates-banner h2 { margin-bottom: 30px; font-size: 1.8rem; font-weight: 800; color: var(--primary); }
+        
+        .grid-banner { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        
+        .card { background: var(--bg-color); padding: 25px; border-radius: 8px; border: 1px solid var(--border); }
+        .card h3 { color: var(--text-main); font-size: 1.2rem; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+        .badge { background: var(--primary); color: white; padding: 5px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; }
+        .card p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.6; text-align: justify; }
 
-        .document-wrapper {
-            background: var(--surface-bg);
+        /* Document Styles */
+        .document-box {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 60px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
             border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 56px;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
         }
 
-        .doc-title { font-size: 2.2rem; font-weight: 400; margin-bottom: 12px; color: var(--text-primary); }
-        .doc-meta { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 48px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+        .doc-header { margin-bottom: 50px; border-bottom: 2px solid var(--border); padding-bottom: 30px; }
+        .doc-header h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 20px; color: var(--text-main); line-height: 1.2; }
+        .meta-info { font-size: 0.95rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 8px; font-family: monospace; background: var(--bg-color); padding: 15px; border-radius: 8px; }
+        .meta-info span strong { color: var(--primary); }
 
-        .clause-group { margin-bottom: 56px; scroll-margin-top: 90px; }
-        .clause-group h2 { font-size: 1.5rem; margin-bottom: 24px; color: var(--text-primary); border-bottom: 1px solid #eee; padding-bottom: 12px; }
+        .clause-section { margin-bottom: 60px; scroll-margin-top: 100px; }
+        .clause-section h2 { font-size: 1.6rem; color: var(--primary); margin-bottom: 30px; border-bottom: 1px solid var(--border); padding-bottom: 10px; font-weight: 800; }
+        
+        .sub-clause { margin-bottom: 35px; }
+        .sub-clause h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 15px; color: var(--text-main); display: flex; align-items: baseline; gap: 10px; }
+        .sub-clause h3 span { color: var(--surface); background: var(--primary); padding: 2px 8px; border-radius: 4px; font-size: 0.9rem; }
+        .sub-clause p { font-size: 1rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 15px; text-align: justify; }
+        .sub-clause ul { margin-left: 20px; margin-bottom: 20px; }
+        .sub-clause li { font-size: 1rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 10px; text-align: justify; padding-left: 10px; }
+        .sub-clause strong { color: var(--text-main); font-weight: 700; }
 
-        .sub-clause { margin-bottom: 32px; }
-        .sub-clause h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 12px; color: var(--text-primary); }
-        .sub-clause .num { color: var(--brand-blue); margin-right: 8px; font-weight: 700; }
-        .sub-clause p, .sub-clause li { font-size: 0.98rem; color: var(--text-secondary); margin-bottom: 14px; text-align: justify; line-height: 1.75; }
-        .sub-clause ul { margin-left: 28px; margin-bottom: 20px; }
-        .sub-clause strong { color: #3c4043; }
-
-        @media (max-width: 960px) {
+        /* FIX PER MOBILE: Incentramento e Adattamento fluido */
+        @media (max-width: 1024px) {
             .sidebar { display: none; }
-            .main-content { margin-left: 0; padding: 20px; }
-            .document-wrapper { padding: 28px; }
+            .content { 
+                margin-left: 0; 
+                padding: 20px; 
+                width: 100%; 
+                display: flex;
+                justify-content: center; /* Incentramento Flexbox */
+            }
+            .content-inner {
+                max-width: 100%; /* Occupa tutto lo spazio disponibile nel padding */
+                margin: 0 auto; /* Assicurazione aggiuntiva di incentramento */
+            }
+            header { padding: 0 1rem; }
+            .document-box { padding: 25px; border-radius: 8px; }
+            .doc-header h1 { font-size: 1.8rem; }
+            .updates-banner { padding: 25px; }
+            .grid-banner { grid-template-columns: 1fr; }
+            .meta-info { font-size: 0.8rem; }
+            .clause-section h2 { font-size: 1.4rem; }
+            .sub-clause p, .sub-clause li { font-size: 0.95rem; }
         }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="brand"><strong>Horizon</strong> Digital Services | Legal Hub</div>
+        <div class="logo"><strong>Horizon</strong> Digital Services</div>
+        <div class="lang-selector">
+            <select id="languageSelect" onchange="changeLanguage(this.value)">
+                <option value="it" selected>Italiano (IT) - Master Legal</option>
+                <option value="en">English (EN)</option>
+            </select>
+        </div>
     </header>
 
-    <div class="app-container">
+    <div class="layout">
         <aside class="sidebar">
-            <ul class="nav-list">
-                <li class="nav-item"><a href="#sec-1" class="active">1. Premesse e Definizioni</a></li>
-                <li class="nav-item"><a href="#sec-2">2. Licenze SaaS, PaaS e IaaS</a></li>
-                <li class="nav-item"><a href="#sec-3">3. Service Level Agreement (SLA)</a></li>
-                <li class="nav-item"><a href="#sec-4">4. Requisiti Hardware e System Setup</a></li>
-                <li class="nav-item"><a href="#sec-5">5. Applicativi Verticali (Global Tour)</a></li>
-                <li class="nav-item"><a href="#sec-6">6. Orion OS e Telemetria AI</a></li>
-                <li class="nav-item"><a href="#sec-7">7. Data Processing Agreement (DPA)</a></li>
-                <li class="nav-item"><a href="#sec-8">8. Sicurezza IAM e Accessi 2FA</a></li>
-                <li class="nav-item"><a href="#sec-9">9. Acceptable Use Policy (AUP)</a></li>
-                <li class="nav-item"><a href="#sec-10">10. Fatturazione e Foro Competente</a></li>
-            </ul>
+            <!-- Popolato via JS -->
         </aside>
 
-        <main class="main-content">
-            <!-- Banner System Updates -->
-            <div class="banner">
-                <h2>Bollettino di Sicurezza e Note di Rilascio Architetturale</h2>
-                <div class="updates-grid">
-                    <div class="update-card">
-                        <h3>Horizon OS ERP <span class="badge">v9.0 Build Stable</span></h3>
-                        <p>Rilascio dell'architettura gestazionale di nona generazione. Sviluppata interamente su logica Single Page Application (SPA), la versione 9.0 introduce il client nativo connesso ad alta tolleranza per dispositivi mobili. L'infrastruttura si avvale di un motore di sincronizzazione distribuito in tempo reale basato su tecnologia NoSQL (Firebase), garantendo lo stato persistente delle transazioni e latenze inferiori ai 50ms anche sotto copertura di rete cellulare critica.</p>
-                    </div>
-                    <div class="update-card">
-                        <h3>Orion OS <span class="badge">Hybrid Kernel v1.0</span></h3>
-                        <p>Avvio del deployment in ambiente di produzione per il sistema operativo a kernel ibrido proprietario. La gestione dei thread, la garbage collection dinamica, l'allocazione della memoria di sistema e l'orchestrazione dei carichi di lavoro sono gestite dall'algoritmo integrato <strong>Orion AI</strong>. I terminali amministrativi garantiscono retrocompatibilità certificata su ambienti Linux a 64-bit (testato e validato su Zorin OS Lite 64-bit, MX Linux, antiX e Bodhi Linux).</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Documento Legale Esteso -->
-            <div class="document-wrapper">
-                <h1 class="doc-title">Master Service Agreement, DPA & Policy Operative</h1>
-                <div class="doc-meta">
-                    Ente Erogatore: <strong>S.B. Global Horizon</strong> (Ditta Individuale) | Codice Revisione: <strong>9.4.19-L</strong> | Validità Legale: <strong>Agosto 2026 - In vigore</strong>
-                </div>
-
-                <!-- Sezione 1 -->
-                <div class="clause-group" id="sec-1">
-                    <h2>1. Premesse, Inquadramento Giuridico e Definizioni Contrattuali</h2>
-                    <div class="sub-clause">
-                        <h3><span class="num">1.1</span> Glossario Tecnico-Legale</h3>
-                        <p>Ai fini dell'interpretazione e dell'esecuzione del presente Contratto Quadro ("Master Service Agreement" o "MSA"), i seguenti termini, indicati con la lettera maiuscola, avranno il significato esclusivo specificato di seguito:</p>
-                        <ul>
-                            <li><strong>Fornitore:</strong> S.B. Global Horizon, ditta individuale regolarmente iscritta ed operante secondo la legislazione italiana, titolare dei diritti di proprietà intellettuale su licenze, software, marchi e infrastrutture erogate.</li>
-                            <li><strong>Cliente o Utente:</strong> La persona fisica o giuridica, pubblica o privata, che sottoscrive il presente contratto o accede ai servizi erogati dal Fornitore per scopi professionali o d'impresa.</li>
-                            <li><strong>Horizon OS ERP:</strong> Il sistema applicativo gestionale proprietario erogato in modalità Software-as-a-Service (SaaS), giunto alla release architetturale 9.0.</li>
-                            <li><strong>Orion OS:</strong> L'ambiente operativo ed infrastrutturale basato su kernel ibrido, gestito ed ottimizzato in tempo reale tramite componenti di intelligenza artificiale proprietaria (<strong>Orion AI</strong>).</li>
-                            <li><strong>Nodi Real-Time NoSQL:</strong> L'infrastruttura di database distribuiti (inclusa tecnologia Firebase DB/Firestore) deputata alla sincronizzazione dello stato dei dati in tempo reale tra server centrali e client endpoint.</li>
-                        </ul>
-                    </div>
-                    <div class="sub-clause">
-                        <h3><span class="num">1.2</span> Ambito Operativo e Gerarchia dei Documenti</h3>
-                        <p>Il presente documento disciplina in modo vincolante ed esaustivo le condizioni d'uso per l'accesso a tutte le dashboard web, API, SDK, database e piattaforme applicative messe a disposizione da S.B. Global Horizon. L'accettazione del presente MSA include espressamente l'accettazione del Data Processing Agreement (DPA), della Acceptable Use Policy (AUP) e dei relativi Service Level Agreement (SLA). Eventuali deroghe avranno efficacia unicamente se formulate per iscritto e sottoscritte dai rappresentanti legali delle parti.</p>
+        <main class="content">
+            <div class="content-inner">
+                <!-- Banner Aggiornamenti -->
+                <div class="updates-banner">
+                    <h2 id="banner-title">Hub di Conformità, Licenze e Policy Infrastrutturale</h2>
+                    <div class="grid-banner">
+                        <div class="card">
+                            <h3>Ecosistema Horizon OS <span class="badge">Enterprise Ready</span></h3>
+                            <p>Gestione unificata di framework operativi proprietari, licenze d'uso per kernel ibridi e orchestrazione di database distribuiti (integrazioni Supabase/Firebase) per l'intero conglomerato aziendale e i suoi applicativi verticali.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Gestione Flussi Dati <span class="badge">GDPR Compliant</span></h3>
+                            <p>Architettura normativa a tutela del trattamento dati inter-divisionale. Mappatura completa e stringente dei percorsi di archiviazione, algoritmi di cifratura e protocolli di telemetria hardware implementati per le soluzioni client-server.</p>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Sezione 2 -->
-                <div class="clause-group" id="sec-2">
-                    <h2>2. Concessione della Licenza (SaaS, PaaS, IaaS) e Restrizioni</h2>
-                    <div class="sub-clause">
-                        <h3><span class="num">2.1</span> Natura della Licenza</h3>
-                        <p>Per l'intera durata dell'abbonamento o del rapporto contrattuale, il Fornitore concede al Cliente una licenza d'uso non esclusiva, revocabile, non trasferibile e priva di diritto di sub-licenzia, per l'accesso remoto alle piattaforme applicative cloud. Il Cliente non acquista alcun diritto di proprietà sul codice sorgente, sulle architetture di rete o sui modelli di inferenza AI.</p>
-                    </div>
-                    <div class="sub-clause">
-                        <h3><span class="num">2.2</span> Divieto Raddoppiato di Reverse Engineering</h3>
-                        <p>È fatto divieto assoluto ed inderogabile al Cliente di: (a) decompilare, disassemblare, analizzare tramite reverse engineering o tentare di ricavare il codice sorgente di Horizon OS ERP, Orion OS o delle relative App Mobile; (b) estrarre i pesi, le matrici di calcolo o la logica interna dell'algoritmo Orion AI; (c) effettuare scraping automatizzato o bypassare le contromisure di rate-limiting implementate sugli endpoint API. La violazione di tale clausola comporta la risoluzione immediata del contratto ex art. 1456 c.c. e la richiesta di risarcimento del danno subito.</p>
+                <!-- Area Documenti Multilingua -->
+                <div class="document-box">
+                    <div id="docs-container">
+                        <!-- Popolato via JS -->
                     </div>
                 </div>
-
-                <!-- Sezione 3 -->
-                <div class="clause-group" id="sec-3">
-                    <h2>3. Service Level Agreement (SLA), Ridondanza e Fault Tolerance</h2>
-                    <div class="sub-clause">
-                        <h3><span class="num">3.1</span> Garanzia di Uptime dell'Infrastruttura</h3>
-                        <p>S.B. Global Horizon garantisce un livello di disponibilità mensile dei servizi (Uptime) pari al <strong>99.99%</strong> per tutti i nodi principali dell'infrastruttura Cloud. Dal calcolo dell'Uptime sono escluse le finestre di manutenzione programmata (Scheduled Maintenance), le quali verranno notificate sul portale amministrativo con un preavviso di almeno 48 ore ed eseguite preferibilmente in fasce orarie a basso traffico.</p>
-                    </div>
-                    <div class="sub-clause">
-                        <h3><span class="num">3.2</span> Architettura di Sincronizzazione Firebase NoSQL</h3>
-                        <p>I dati gestionali sono sincronizzati su cluster di database NoSQL real-time (architettura Firebase) che mantengono una latenza media di propagazione del payload inferiore a 150 millisecondi per il 95% delle richieste su scala europea. In caso di avaria imprevista di un nodo primario, l'infrastruttura esegue il dirottamento automatico (failover) verso un cluster speculare ridondato entro un margine di tolleranza di 300ms, assicurando la persistenza dello stato operativo della Single Page Application.</p>
-                    </div>
-                    <div class="sub-clause">
-                        <h3><span class="num">3.3</span> Politica dei Crediti di Servizio</h3>
-                        <p>Qualora il tasso di Uptime mensile scenda al di sotto della soglia del 99.99%, il Cliente avrà diritto a richiedere un Credito di Servizio (Service Credit) calcolato in misura pari al 5% del canone mensile per ogni 0.1% di downtime cumulato, fino a un massimo del 50% del valore del canone mensile medesimo. Il credito potrà essere riscattato esclusivamente tramite scomputo sulla fattura del ciclo successivo.</p>
-                    </div>
-                </div>
-
-                <!-- Sezione 4 -->
-                <div class="clause-group" id="sec-4">
-                    <h2>4. Requisiti Hardware di Sistema e Compatibilità Client</h2>
-                    <div class="sub-clause">
-                        <h3><span class="num">4.1</span> Infrastruttura Desktop e Certificazione Linux 64-bit</h3>
-                        <p>Per la gestione e l'accesso amministrativo ai pannelli di controllo di Horizon OS ERP, la piattaforma richiede l'esecuzione su sistemi operativi aggiornati per garantire la corretta esecuzione delle librerie crittografiche lato browser. In ambito Linux, l'infrastruttura è espressamente ottimizzata e <strong>certificata unicamente per architetture a 64-bit</strong> (i sistemi a 32-bit sono formalmente deprecati). Le distribuzioni esplicitamente validate e supportate in fase di deployment includono:</p>
-                        <ul>
-                            <li><strong>Zorin OS Lite 64-bit</strong> (ambienti desktop ad alte prestazioni);</li>
-                            <li><strong>MX Linux 64-bit</strong> (configurazioni ad alta stabilità);</li>
-                            <li><strong>antiX Linux 64-bit</strong> (sistemi ultraleggeri);</li>
-                            <li><strong>Bodhi Linux 64-bit</strong> (ambienti a risorse contenute).</li>
-                        </ul>
-                    </div>
-                    <div class="sub-clause">
-                        <h3><span class="num">4.2</span> Requisiti Hardware Client Mobile App</h3>
-                        <p>L'applicazione mobile integrata con la suite Horizon OS ERP v9.0 esegue computazioni crittografiche avanzate e moduli di sincronizzazione differenziale direttamente on-device. Per garantire la fluida risposta dell'interfaccia utente in ambiente iOS, è tassativamente richiesto l'impiego di hardware pari o superiore ad <strong>iPhone 12 Pro</strong> (dotato di processore A14 Bionic e almeno 6GB di memoria RAM). L'uso su dispositivi con specifiche inferiori farà decadere la copertura SLA sulle prestazioni dell'app mobile.</p>
-                    </div>
-                </div>
-
-                <!-- Sezione 5 -->
-                <div class="clause-group" id="sec-5">
-                    <h2>5. Inquadramento dei Moduli Verticali e Progetti Specifici</h2>
-                    <div class="sub-clause">
-                        <h3><span class="num">5.1</span> Gestione dei Moduli di Settore (Piattaforma Global Tour)</h3>
-                        <p>Tutti i principi di riservatezza, sicurezza e prestazione stabiliti dal presente contratto si applicano integralmente ai moduli applicativi sviluppati per settori verticali. In particolare, per i moduli gestionali dedicati al travel management ed alle agenzie di viaggio (tra cui la piattaforma commerciale denominata <strong>Global Tour</strong> operante sotto l'ecosistema Horizon), il Fornitore garantisce standard elevati di protezione delle rotte, dei motori di prenotazione (Booking Engine) e dei sistemi di pagamento integrati.</p>
-                    </div>
-                    <div class="sub-clause">
-                        <h3><span class="num">5.2</span> Segregazione Logica dei Dati Passeggeri</h3>
-                        <p>I dati anagrafici, i dettagli di viaggio e le transazioni elaborate all'interno del modulo Global Tour sono sottoposti a rigida segregazione logica (Data Segregation). I dati delle agenzie partner non sono in alcun caso accessibili da altri tenant o utilizzati per addestrare modelli algoritmici trasversali.</p>
-                    </div>
-                </div>
-
-                <!-- Sezione 6 -->
-                <div class="clause-group" id="sec-6">
-                    <h2>6. Orion OS, Kernel Ibrido e Profilazione Telemetrica via Orion AI</h2>
-                    <div class="sub-clause">
-                        <h3><span class="num">6.1</span> Motore Algoritmico Orion AI</h3>
-                        <p>L'infrastruttura server Orion OS integra il motore <strong>Orion AI</strong> per la gestione dinamica del kernel. L'intelligenza artificiale analizza esclusivamente metriche hardware ed infrastrutturali (es. temperatura dei core, latenza del bus I/O, consumo di RAM, frequenza delle chiamate HTTP) al fine di prevenire colli di bottiglia e ottimizzare l'allocazione delle risorse di calcolo.</p>
-                    </div>
-                    <div class="sub-clause">
-                        <h3><span class="num">6.2</span> Telemetria Anonimizzata</h3>
-                        <p>I dati di telemetria raccolti da Orion OS non contengono informazioni personali o dati identificativi dell'Utente. Tali informazioni aggregate vengono trattate per fini strettamente statistici ed ingegneristici, diretti a migliorare la stabilità complessiva della piattaforma e ad individuare tentativi di intrusione (Sistemi IDS/IPS).</p>
-                    </div>
-                </div>
-
-                <!-- Sezione 7 -->
-                <div class="clause-group" id="sec-7">
-                    <h2>7. Data Processing Agreement (DPA) e Conformità GDPR (UE 2016/679)</h2>
-                    <div class="sub-clause">
-                        <h3><span class="num">7.1</span> Ruoli nel Trattamento dei Dati</h3>
-                        <p>In adempimento a quanto previsto dal Regolamento Generale sulla Protezione dei Dati (GDPR), il Cliente assume la veste di <strong>Titolare del Trattamento</strong> (Data Controller) per tutti i dati personali inseriti, inviati o elaborati tramite i Servizi. S.B. Global Horizon agisce in qualità di <strong>Responsabile del Trattamento</strong> (Data Processor) fornendo l'infrastruttura computazionale e garantendo adeguate misure di sicurezza tecniche ed organizzative ex art. 32 GDPR.</p>
-                    </div>
-                    <div class="sub-clause">
-                        <h3><span class="num">7.2</span> Ubicazione dei Data Center e Cifratura</h3>
-                        <p>I server ed i database fisici impiegati per l'erogazione dei Servizi sono ubicati esclusivamente all'interno del territorio dello Spazio Economico Europeo (SEE). I dati residenti sui volumi di archiviazione sono crittografati tramite lo standard <strong>AES-256</strong> (Encryption at Rest), mentre tutti i dati in transito sono protetti tramite protocolli crittografici <strong>TLS 1.3</strong> con chiavi di cifratura Perfect Forward Secrecy.</p>
-                    </div>
-                    <div class="sub-clause">
-                        <h3><span class="num">7.3</span> Politica di Data Retention e Cancellazione Sicura</h3>
-                        <p>A seguito della cessazione del contratto per qualsiasi causa, il Fornitore conserverà i dati del Cliente per un periodo massimo di tolleranza pari a 30 giorni (Grace Period) per consentire l'esportazione dei file. Decorso tale termine, i dati verranno definitivamente distrutti tramite procedure di wiping digitale conforme agli standard DoD 5220.22-M, rendendoli irrecuperabili.</p>
-                    </div>
-                </div>
-
-                <!-- Sezione 8 -->
-                <div class="clause-group" id="sec-8">
-                    <h2>8. Sicurezza degli Account, Identity Management e Autenticazione 2FA</h2>
-                    <div class="sub-clause">
-                        <h3><span class="num">8.1</span> Custodia delle Credenziali</h3>
-                        <p>Il Cliente è il solo ed esclusivo responsabile del mantenimento della riservatezza delle credenziali d'accesso (ID utente e Password) create per il proprio personale. Il Fornitore declina ogni responsabilità per eventuali accessi abusivi causati da negligenza, phishing o cattiva gestione delle credenziali lato Cliente.</p>
-                    </div>
-                    <div class="sub-clause">
-                        <h3><span class="num">8.2</span> Obbligo di Autenticazione a Due Fattori (2FA)</h3>
-                        <p>Per l'accesso alle funzioni amministrative di Horizon OS ERP e per la modifica dei dati di fatturazione, è obbligatorio l'uso dell'Autenticazione a Due Fattori (2FA via app Authenticator TOTP). Il Fornitore si riserva il diritto di disabilitare temporaneamente gli account che non abbiano attivato i protocolli minimi di sicurezza indicati.</p>
-                    </div>
-                </div>
-
-                <!-- Sezione 9 -->
-                <div class="clause-group" id="sec-9">
-                    <h2>9. Acceptable Use Policy (AUP) e Norme di Condotta</h2>
-                    <div class="sub-clause">
-                        <h3><span class="num">9.1</span> Usi Proibiti dell'Infrastruttura</h3>
-                        <p>È tassativamente vietato utilizzare le risorse di calcolo di S.B. Global Horizon per: (a) ospitare, trasmettere o distribuire malware, trojan, ransomware o codice dannoso; (b) condurre attacchi di tipo Denial of Service (DDoS) o scansioni di vulnerabilità non autorizzate; (c) inviare comunicazioni commerciali non sollecitate (SPAM); (d) svolgere attività di calcolo finalizzate al crypto-mining.</p>
-                    </div>
-                    <div class="sub-clause">
-                        <h3><span class="num">9.2</span> Procedura di Blocco Immediato</h3>
-                        <p>La rilevazione di una violazione della Acceptable Use Policy comporterà l'immediato blocco preventivo del traffico di rete (blackhole routing), l'isolamento del tenant ed eventualmente la risoluzione di diritto del Contratto, impregiudicato il diritto del Fornitore ad agire per il risarcimento dei danni diretti ed indiretti.</p>
-                    </div>
-                </div>
-
-                <!-- Sezione 10 -->
-                <div class="clause-group" id="sec-10">
-                    <h2>10. Fatturazione Elettronica, Limitazione di Responsabilità e Foro Competente</h2>
-                    <div class="sub-clause">
-                        <h3><span class="num">10.1</span> Corrispettivi e Trasmissione Fattura SdI</h3>
-                        <p>Tutti i corrispettivi dovuti per l'accesso ai Servizi sono fatturati in modalità anticipata rispetto al periodo di fruizione. In ottemperanza alle normative fiscali italiane, S.B. Global Horizon provvederà all'emissione ed alla trasmissione delle Fatture Elettroniche tramite il Sistema di Interscambio (SdI). Il Cliente è tenuto a fornire un Codice Destinatario valido o un indirizzo PEC in fase di registrazione.</p>
-                    </div>
-                    <div class="sub-clause">
-                        <h3><span class="num">10.2</span> Tetto di Responsabilità Risarcitoria</h3>
-                        <p>Salvo i casi di dolo o colpa grave, la responsabilità complessiva del Fornitore per qualsiasi pretesa derivante dall'esecuzione o dalla mancata esecuzione dei Servizi non potrà in alcun caso superare l'importo totale effettivamente pagato dal Cliente nei 12 mesi precedenti l'evento che ha generato il danno.</p>
-                    </div>
-                    <div class="sub-clause">
-                        <h3><span class="num">10.3</span> Legge Applicabile e Foro Esclusivo</h3>
-                        <p>Il presente Contratto è interamente regolato, interpretato ed eseguito in base alla legge italiana. Per qualsiasi controversia che dovesse sorgere in merito all'interpretazione, validità, efficacia o esecuzione del presente contratto, sarà competente in via esclusiva ed inderogabile il Foro del luogo in cui si trova la sede legale di S.B. Global Horizon.</p>
-                    </div>
-                </div>
-
             </div>
         </main>
     </div>
 
+    <script>
+        const legalData = {
+            it: {
+                title: "Master Service Agreement, Licenze Private e Gestione Flussi Trattamento Dati",
+                meta: `
+                    <span><strong>Ragione Sociale:</strong> S.B. Global Horizon</span>
+                    <span><strong>Classificazione Attività:</strong> Codice ATECO 62.10.00 (Sviluppo Software e Portali Web)</span>
+                    <span><strong>Sede Legale 1:</strong> Vicolo Ritorto 5, 25050 San Gervasio Bresciano (BS), Italia</span>
+                    <span><strong>Sede Legale 2:</strong> Via Giuseppe Mazzini 68, 25020 Alfianello (BS), Italia</span>
+                    <span><strong>Centro Operativo Direzionale:</strong> Centro direzionale Tre Torri</span>
+                    <span><strong>Revisione Documento:</strong> v.10.9.99 (Definitiva ed Estesa)</span>
+                `,
+                sections: [
+                    {
+                        id: "sec-1", title: "1. Premesse, Definizioni e Ambito del Conglomerato",
+                        clauses: [
+                            { num: "1.1", subtitle: "Identificazione Fiscale e Operativa", text: "Il presente Master Service Agreement (di seguito 'MSA' o 'Contratto') è stipulato in via esclusiva tra S.B. Global Horizon, ditta individuale regolarmente operante secondo l'ordinamento fiscale italiano sotto il Codice ATECO 62.10.00 (relativo alla fornitura e allo sviluppo di portali web, software gestionale e architetture cloud), con sedi amministrative ubicate in Vicolo Ritorto 5 (San Gervasio Bresciano) e Via Giuseppe Mazzini 68 (Alfianello), e quartier generale operativo presso il Centro direzionale Tre Torri (di seguito 'Fornitore' o 'Horizon Global'), e la persona fisica, giuridica, ente governativo o partner commerciale che sottoscrive il presente accordo (di seguito 'Cliente', 'Utente' o 'Tenant')." },
+                            { num: "1.2", subtitle: "Definizione dell'Ecosistema e delle Divisioni", text: "Il termine 'Servizi' si estende con validità globale a tutti gli asset digitali, le istanze di calcolo, i nodi server e i software proprietari gestiti dal Fornitore. Questo include, a titolo esemplificativo ma non esaustivo: la piattaforma gestionale Horizon OS ERP, il sistema operativo nativo Orion OS, e tutte le interfacce e servizi dipartimentali operati sotto le divisioni aziendali denominate Aura Music, Ryzn Music Group, Orion Telecommunications, MoonLight Production, Dev Ryzn, IREO e l'infrastruttura di erogazione e gestione portafogli di AuraCredit Bank." },
+                            { num: "1.3", subtitle: "Accettazione Incondizionata e Vincolo Giuridico", text: "L'accesso, l'interrogazione tramite API (Application Programming Interface), il deployment di container o il semplice utilizzo dell'interfaccia grafica dei Servizi menzionati costituisce, senza riserva alcuna, accettazione totale, incondizionata e irrevocabile di ogni singola clausola contenuta in questo mastodontico documento, includendo le policy di trattamento dati, la gestione dei consensi e i termini di licenza privata." }
+                        ]
+                    },
+                    {
+                        id: "sec-2", title: "2. Licenze Private per Software e Sistemi Operativi",
+                        clauses: [
+                            { num: "2.1", subtitle: "Licenza d'Uso su Horizon OS ERP e Orion OS", text: "Il Fornitore concede al Cliente una licenza d'uso SaaS (Software as a Service) o PaaS (Platform as a Service) strettamente limitata, temporanea, revocabile a discrezione del Fornitore, non esclusiva e assolutamente non sub-licenziabile. Il codice sorgente di Horizon OS, così come il kernel ibrido alla base di Orion OS, rimane proprietà intellettuale assoluta ed esclusiva di S.B. Global Horizon. È fatto divieto assoluto di reverse engineering, decompilazione o alterazione dei binari forniti." },
+                            { num: "2.2", subtitle: "Compatibilità e Requisiti Infrastrutturali (Ambienti Linux)", text: "Le licenze amministrative per i pannelli di controllo richiedono conformità tecnica lato client. Il Fornitore certifica e garantisce la stabilità delle proprie interfacce di configurazione esclusivamente su distribuzioni Linux a 64-bit. È stata ampiamente validata l'integrazione e il deployment tramite terminale su sistemi quali Zorin OS Lite e Ubuntu. L'utilizzo di architetture legacy a 32-bit o di ambienti non Unix-like per l'accesso ai core system invalida immediatamente lo SLA." },
+                            { num: "2.3", subtitle: "Utilizzo di Asset 3D e Mapping", text: "Qualora il Cliente usufruisca di servizi legati alla modellazione, le mappe ambientali e le texture fotografiche (inclusi gli asset gestiti internamente tramite software come Blender o Blockbench per architetture Linux) restano sotto copyright della divisione Dev Ryzn e sono concesse unicamente per l'uso in-app predefinito." }
+                        ]
+                    },
+                    {
+                        id: "sec-3", title: "3. Service Level Agreement (SLA) e Gestione Database",
+                        clauses: [
+                            { num: "3.1", subtitle: "Orchestrazione Dati Firebase e Supabase", text: "L'intera architettura software (incluso il supporto per le Single Page Applications di AuraOS) si fonda su nodi di database distribuiti, sfruttando infrastrutture NoSQL (Firebase) e relazionali (Supabase). S.B. Global Horizon assicura protocolli di sincronizzazione dello stato a bassissima latenza. Tuttavia, il Fornitore non è responsabile per desincronizzazioni derivanti da packet loss sulla rete del Cliente o da rate-limiting imposto da provider upstream." },
+                            { num: "3.2", subtitle: "Uptime dell'Infrastruttura (Orion Telecommunications)", text: "Attraverso l'impiego della divisione Orion Telecommunications e della propria rete di antenne FWA proprietarie, il Fornitore mira a garantire un uptime del 99.95%. Eventuali disservizi hardware sulle reti radio o cablate esterne costituiscono causa di forza maggiore. I Crediti di Servizio (SLA Credits) verranno erogati unicamente se il fault è tracciabile direttamente nei server fisici situati presso le sedi operative bresciane (Alfianello, San Gervasio Bresciano, Tre Torri)." }
+                        ]
+                    },
+                    {
+                        id: "sec-4", title: "4. Gestione Flussi e Trattamento Dati Personali (DPA - GDPR)",
+                        clauses: [
+                            { num: "4.1", subtitle: "Nomina del Responsabile e Mappatura dei Dati", text: "Ai sensi del Regolamento UE 2016/679 (GDPR), S.B. Global Horizon agisce sia come Titolare del Trattamento (per la gestione diretta dei clienti) sia come Responsabile del Trattamento (quando ospita dati di terzi sui propri ERP). Il flusso dei dati prevede la captazione tramite endpoint TLS 1.3, il filtraggio algoritmico e l'archiviazione in cluster crittografati con chiavi AES-256 gestite da moduli HSM (Hardware Security Module)." },
+                            { num: "4.2", subtitle: "Gestione del Consenso Granulare", text: "Ogni modulo software impone la registrazione inalterabile del log di consenso. I consensi per la profilazione, per scopi di marketing (es. divisione Ryzn Music Group o MoonLight Production) e per la cessione a terzi sono gestiti in architetture separate a silos. Il Cliente manleva il Fornitore da qualsiasi responsabilità qualora utilizzi le API di Horizon per immettere dati di propri utenti finali senza aver preventivamente raccolto un consenso libero, esplicito e inequivocabile." },
+                            { num: "4.3", subtitle: "Data Retention e Diritto all'Oblio", text: "I log di accesso e i metadati transazionali vengono conservati per un periodo normativo stabilito dalla legge italiana. Qualsiasi richiesta di cancellazione (Wipe) esegue una distruzione forense del record sui nodi principali (Firebase/Supabase). I backup in cold storage (nodi di Alfianello) vengono sovrascritti automaticamente entro 45 giorni dalla richiesta di oblio." }
+                        ]
+                    },
+                    {
+                        id: "sec-5", title: "5. Disposizioni Specifiche per le Divisioni Aziendali",
+                        clauses: [
+                            { num: "5.1", subtitle: "Aura Music e Ryzn Music Group", text: "Per i servizi di streaming, distribuzione musicale ed edizioni afferenti ad Aura Music e Ryzn Music Group, l'Utente concede al Fornitore una licenza royalty-free per l'encoding, la compressione e la distribuzione globale (CDN) dei fonogrammi caricati. Le revenue split e i pagamenti delle royalty sono soggetti ai tempi tecnici dei DSP terzi e alle clausole esplicative presenti nel modulo ERP dedicato." },
+                            { num: "5.2", subtitle: "AuraCredit Bank", text: "Le operazioni digitali, la gestione dei registri di credito e i flussi finanziari elaborati dal framework in preparazione per 'AuraCredit Bank' sono sottoposti a vincoli di sicurezza bancaria di livello militare. La gestione dei KYC (Know Your Customer) e AML (Anti Money Laundering) viene archiviata in nodi isolati fisicamente presso il Centro direzionale Tre Torri, con audit trail immutabile." },
+                            { num: "5.3", subtitle: "MoonLight Production e IREO", text: "I servizi audiovisivi, l'amministrazione aziendale delegata, e l'accesso agli asset di MoonLight Production e IREO sono strettamente regolati da NDA (Non-Disclosure Agreement) impliciti. L'esportazione di documentazione riservata fuori dall'ambiente Horizon OS tramite scraping è perseguibile penalmente." }
+                        ]
+                    },
+                    {
+                        id: "sec-6", title: "6. Telemetria, Tracciamento e Profilazione via Orion AI",
+                        clauses: [
+                            { num: "6.1", subtitle: "Raccolta Dati Diagnostici", text: "Tutti gli applicativi Horizon e i kernel Orion OS raccolgono una mole massiccia e continuativa di dati di telemetria. Questi includono dump di memoria anonimizzati, latenza di rete, pattern di utilizzo della CPU e diagnostica dell'interfaccia utente. Questa raccolta è strutturale e non disattivabile, essendo vitale per il load-balancing dinamico dell'infrastruttura." },
+                            { num: "6.2", subtitle: "Elaborazione tramite Orion AI", text: "I flussi di telemetria vengono ingeriti dai modelli di machine learning di Orion AI per scopi di sicurezza proattiva (Intrusion Detection) e previsione dei guasti. Il Fornitore garantisce che Orion AI non processa il contenuto in chiaro delle comunicazioni o i database anagrafici a fini di addestramento generativo, rispettando rigorosamente la segregazione tra dati operativi e payload utente." }
+                        ]
+                    },
+                    {
+                        id: "sec-7", title: "7. Acceptable Use Policy (AUP) e Risoluzione",
+                        clauses: [
+                            { num: "7.1", subtitle: "Usi Vietati e Monitoraggio", text: "L'ecosistema S.B. Global Horizon non può essere utilizzato per: hosting di materiale illegale secondo la legge italiana; botnet C&C; tentativi di brute-forcing; o qualsiasi attività che generi un sovraccarico anomalo sulle tabelle Supabase/Firebase. Il Fornitore impiega sistemi di ispezione profonda dei pacchetti (DPI) per intercettare violazioni in tempo reale." },
+                            { num: "7.2", subtitle: "Risoluzione di Diritto", text: "Ai sensi dell'art. 1456 c.c., S.B. Global Horizon ha il diritto di risolvere immediatamente il presente Contratto, applicando un blocco totale (Account Ban) a tutte le divisioni associate all'Utente, qualora venga rilevata una singola infrazione della AUP, trattenendo i fondi prepagati a titolo di parziale indennizzo." }
+                        ]
+                    },
+                    {
+                        id: "sec-8", title: "8. Condizioni Economiche e Fatturazione",
+                        clauses: [
+                            { num: "8.1", subtitle: "Imputazione Contabile (62.10.00)", text: "Tutti i servizi, lo sviluppo software, le concessioni di licenza e il noleggio di infrastrutture di rete sono fatturati sotto la ditta individuale S.B. Global Horizon e classificati fiscalmente sotto il Codice ATECO 62.10.00. L'erogazione è soggetta alla fatturazione elettronica obbligatoria tramite Sistema di Interscambio (SdI)." },
+                            { num: "8.2", subtitle: "Sospensione per Morosità", text: "Il mancato saldo delle fatture generate dall'ERP Horizon OS entro le ore 23:59 del giorno di scadenza comporterà la disattivazione automatizzata tramite API di tutti i portali, i siti web, e le app mobile collegate all'infrastruttura del Cliente, senza alcuna responsabilità del Fornitore per danni diretti o indiretti causati dal disservizio." }
+                        ]
+                    },
+                    {
+                        id: "sec-9", title: "9. Giurisdizione, Foro Competente e Limitazioni",
+                        clauses: [
+                            { num: "9.1", subtitle: "Legge Applicabile", text: "Il presente mastodontico accordo, le licenze software, le pattuizioni sul trattamento dati e qualsiasi disputa derivante dall'uso dei servizi gestiti da S.B. Global Horizon sono regolati in via esclusiva ed assoluta dalla legge della Repubblica Italiana." },
+                            { num: "9.2", subtitle: "Foro Esclusivo", text: "Per qualsivoglia controversia, di natura tecnica, economica o legale, relativa all'interpretazione, esecuzione, o risoluzione del presente MSA, si elegge come Foro competente ed esclusivo quello facente capo alle sedi operative del Fornitore (Tribunale di Brescia), con espresso riferimento alle circoscrizioni territoriali di San Gervasio Bresciano, Alfianello e del Centro direzionale Tre Torri." }
+                        ]
+                    }
+                ]
+            },
+            en: {
+                title: "Master Service Agreement, Private Licenses & Data Flow Management",
+                meta: `
+                    <span><strong>Company:</strong> S.B. Global Horizon</span>
+                    <span><strong>Classification:</strong> ATECO Code 62.10.00 (Software & Web Portal Development)</span>
+                    <span><strong>HQ:</strong> Centro direzionale Tre Torri, Italy</span>
+                    <span><strong>Revision:</strong> v.10.9.99 (Extended)</span>
+                `,
+                sections: [
+                    {
+                        id: "sec-1", title: "1. Scope and Conglomerate Definition",
+                        clauses: [
+                            { num: "1.1", subtitle: "Operational Identity", text: "This agreement is strictly established between S.B. Global Horizon (operating under Italian ATECO code 62.10.00) and the User. By accessing the Horizon OS ERP, Orion OS, or divisions such as Aura Music, Orion Telecommunications, and Dev Ryzn, the User unconditionally accepts all clauses." }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        function renderDocument(lang) {
+            const container = document.getElementById('docs-container');
+            const data = legalData[lang] || legalData['it'];
+            
+            let html = `
+                <div class="doc-header">
+                    <h1>${data.title}</h1>
+                    <div class="meta-info">${data.meta}</div>
+                </div>
+            `;
+
+            data.sections.forEach(sec => {
+                html += `<div class="clause-section" id="${sec.id}"><h2>${sec.title}</h2>`;
+                sec.clauses.forEach(clause => {
+                    html += `
+                        <div class="sub-clause">
+                            <h3><span>${clause.num}</span> ${clause.subtitle}</h3>
+                            <p>${clause.text}</p>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            });
+
+            container.innerHTML = html;
+            generateSidebar(data.sections);
+        }
+
+        function generateSidebar(sections) {
+            const sidebar = document.querySelector('.sidebar');
+            sidebar.innerHTML = '';
+            sections.forEach((sec, index) => {
+                const div = document.createElement('div');
+                div.className = `nav-item ${index === 0 ? 'active' : ''}`;
+                div.innerHTML = sec.title;
+                div.onclick = () => scrollToSec(sec.id);
+                sidebar.appendChild(div);
+            });
+        }
+
+        function changeLanguage(lang) {
+            const bannerTitle = document.getElementById('banner-title');
+            if(lang === 'en') {
+                bannerTitle.innerText = "Compliance Hub, Licenses and Infrastructure Policy";
+            } else {
+                bannerTitle.innerText = "Hub di Conformità, Licenze e Policy Infrastrutturale";
+            }
+            renderDocument(lang);
+        }
+
+        function scrollToSec(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                const offset = window.innerWidth <= 1024 ? 90 : 100;
+                const y = el.getBoundingClientRect().top + window.scrollY - offset;
+                window.scrollTo({top: y, behavior: 'smooth'});
+            }
+        }
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const offsetThreshold = window.innerWidth <= 1024 ? 120 : 150;
+            
+            document.querySelectorAll('.clause-section').forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - offsetThreshold) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('onclick') && item.getAttribute('onclick').includes(current)) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Initialize
+        renderDocument('it');
+    </script>
 </body>
 </html>
