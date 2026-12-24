@@ -1,0 +1,92 @@
+<!doctype html><html lang="it"><head><script>if(location.protocol==='http:'&&['infohorizon.it','www.infohorizon.it'].includes(location.hostname)){const secure=new URL(location.href);secure.protocol='https:';location.replace(secure.href)}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>InfoHorizon · Archivio documentale</title>
+<style>[hidden]{display:none!important}
+*{box-sizing:border-box}body{margin:0;color:#142744;background:#fff;font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}header,.wrap{width:min(1210px,91%);margin:auto}header,.brand,nav{display:flex;align-items:center;gap:14px}header{justify-content:space-between;height:76px}.brand{font-size:23px;font-weight:750;letter-spacing:-1px;gap:9px}.brand span{color:#17665f}select,button{padding:7px 12px;border:1px solid #d6e0e5;background:white;border-radius:8px;font-size:14px}button:hover,select:hover{background:#edf5f5}
+.hero{background:#102743;position:relative;overflow:hidden;color:white}.hero svg{position:absolute;height:100%;right:0;top:0;width:58%;opacity:.85}.hero .wrap{position:relative;padding:50px 0}.kicker{font:600 12px/1.5 system-ui;letter-spacing:2px;text-transform:uppercase;color:#7ce6ce}h1{font:normal clamp(35px,4.2vw,62px)/1.07 Georgia,serif;letter-spacing:-.035em;margin:15px 0 28px;max-width:760px}input{width:min(100%,590px);border:0;background:white;color:#162a45;padding:15px 18px;border-radius:9px;box-shadow:0 6px 24px #0001}
+#topics{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;border-bottom:1px solid #dae1e6;padding:32px 0}#topics div{border-left:3px solid #4cb5a5;padding-left:17px}#topics p{font-size:14px;color:#516174;margin:6px 0}.layout{display:grid;grid-template-columns:285px minmax(0,1fr);gap:6%;padding:44px 0}aside{position:sticky;top:20px;align-self:start;max-height:92vh;overflow:auto;padding-right:10px}summary{cursor:pointer;font-weight:650}aside details{padding:14px 0;border-bottom:1px solid #dce5eb;font-size:14px}aside a{display:block;color:#546476;padding:7px 12px;margin:6px 0;border-radius:5px}aside a:hover,aside a.on{background:#e5f6f1;color:#075c51}h2,h3{line-height:1.26;letter-spacing:-.025em}h2{font-size:clamp(26px,3vw,39px);margin:0 0 24px}main{max-width:820px}main details{background:#f3f7fa;padding:16px 21px;border-radius:10px;font-size:15px}dl{display:grid;grid-template-columns:1fr 2fr;gap:12px}dt{font-weight:bold}dd{margin:0}article{scroll-margin:20px;padding:35px 0 15px;border-bottom:1px solid #dce4ec}h3{font-size:25px;margin:0 0 20px}h4{font-size:18px;margin:24px 0 8px}small,aside .kicker{color:#096c63}small{margin-right:9px}article p{color:#374a60;line-height:1.78;margin:0 0 20px}#result{color:#156a60;margin-top:12px}footer{padding:20px 0 50px;color:#11675a}
+@media(max-width:850px){.layout,#topics{grid-template-columns:1fr;gap:20px}aside{position:static;max-height:none}.hero svg{opacity:.33;width:100%}.hero .wrap{padding:32px 0}header{height:65px}.brand{font-size:19px}.layout{padding-top:25px}nav{gap:6px}button,select{padding:6px;font-size:13px}dl{display:block}dd{margin-bottom:10px}}
+@media print{header,aside,input,footer,.hero svg{display:none}.layout{display:block}.hero{background:white;color:black}.hero .wrap{padding:10px 0}h3,h4{break-after:avoid}}
+</style><script defer src="./horizon-holidays.js"></script>
+</head>
+<body id="top"><header><a class="brand" href="./"><img src="horizon.png" style="width:118px;background:#082448;padding:5px;border-radius:10px" alt="Horizon"></a><nav><button type="button" data-portal style="cursor:pointer;border:none;background:#105467;color:white;border-radius:20px;padding:9px 14px;font:600 14px system-ui;white-space:nowrap">Accedi</button><button onclick="print()" id="print"></button><select aria-label="Lingua / Language" id="lang"><option>IT</option><option>EN</option><option>RO</option><option>ES</option><option>FR</option><option>DE</option></select></nav></header>
+<div class="hero"><svg viewBox="0 0 740 340" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" fill="none" stroke="#57c6b8" id="waves"></svg><div class="wrap"><div class="kicker">S.B. Global Horizon</div><h1></h1><input type="search" id="find"></div></div>
+<div class="wrap"><div id="topics"></div><div class="layout"><aside></aside><main></main></div><footer><a href="#top">↑ InfoHorizon</a></footer></div><script>
+        const bannerContent = {
+            it: { 
+                title: "Archivio Documentale e Infrastruttura Globale", 
+                cards: [
+                    { t: "Infrastruttura & ERP", p: "Gestione unificata dei cluster Horizon OS e Orion OS con architetture serverless distribuite su scala internazionale per il bilanciamento del carico aziendale." }, 
+                    { t: "Compliance & Sicurezza", p: "Adozione di protocolli crittografici AES-256 e standard militari per il trattamento dei flussi di dati, GDPR compliant per datacenter e nodi FWA." },
+                    { t: "Operazioni Finanziarie", p: "Policy preparatorie per l'architettura di core banking, KYC e anti-riciclaggio, segregate in ambienti di calcolo isolati ad altissime prestazioni." }
+                ] 
+            },
+            en: { 
+                title: "Global Infrastructure and Document Archive", 
+                cards: [
+                    { t: "Infrastructure & ERP", p: "Unified management of Horizon OS and Orion OS clusters with serverless architectures distributed internationally for corporate load balancing." }, 
+                    { t: "Compliance & Security", p: "Adoption of AES-256 cryptographic protocols and military standards for data flow processing, GDPR compliant for datacenters and FWA nodes." },
+                    { t: "Financial Operations", p: "Preparatory policies for core banking architecture, KYC and anti-money laundering, segregated in isolated high-performance computing environments." }
+                ] 
+            },
+            ro: { 
+                title: "Arhiva Documentară și Infrastructura Globală", 
+                cards: [
+                    { t: "Infrastructură & ERP", p: "Gestionarea unificată a clusterelor Horizon OS și Orion OS cu arhitecturi serverless distribuite la nivel internațional pentru echilibrarea sarcinii." }, 
+                    { t: "Conformitate & Securitate", p: "Adoptarea protocoalelor criptografice AES-256 și a standardelor militare pentru procesarea fluxurilor de date, conforme cu GDPR." },
+                    { t: "Operațiuni Financiare", p: "Politici pregătitoare pentru arhitectura bancară de bază, KYC și combaterea spălării banilor, separate în medii izolate." }
+                ] 
+            },
+            es: { 
+                title: "Archivo Documental e Infraestructura Global", 
+                cards: [
+                    { t: "Infraestructura y ERP", p: "Gestión unificada de clústeres Horizon OS y Orion OS con arquitecturas sin servidor distribuidas internacionalmente." }, 
+                    { t: "Cumplimiento y Seguridad", p: "Adopción de protocolos criptográficos AES-256 y estándares militares para el procesamiento de flujos de datos, conforme al GDPR." },
+                    { t: "Operaciones Financieras", p: "Políticas preparatorias para la arquitectura bancaria central, KYC y antilavado de dinero, segregadas en entornos aislados." }
+                ] 
+            },
+            fr: { 
+                title: "Archives Documentaires et Infrastructure Globale", 
+                cards: [
+                    { t: "Infrastructure et ERP", p: "Gestion unifiée des clusters Horizon OS et Orion OS avec des architectures sans serveur distribuées à l'échelle internationale." }, 
+                    { t: "Conformité et Sécurité", p: "Adoption de protocoles cryptographiques AES-256 et de normes militaires pour le traitement des flux de données, conformes au RGPD." },
+                    { t: "Opérations Financières", p: "Politiques préparatoires pour l'architecture bancaire de base, KYC et lutte contre le blanchiment d'argent, ségréguées dans des environnements isolés." }
+                ] 
+            },
+            de: { 
+                title: "Dokumentenarchiv und Globale Infrastruktur", 
+                cards: [
+                    { t: "Infrastruktur & ERP", p: "Einheitliche Verwaltung von Horizon OS- und Orion OS-Clustern mit serverlosen Architekturen, die international für den Lastausgleich verteilt sind." }, 
+                    { t: "Compliance & Sicherheit", p: "Einführung kryptografischer AES-256-Protokolle und militärischer Standards für die Datenflussverarbeitung, DSGVO-konform für Rechenzentren." },
+                    { t: "Finanzgeschäfte", p: "Vorbereitende Richtlinien für die Core-Banking-Architektur, KYC und Geldwäschebekämpfung, getrennt in isolierten Hochleistungsumgebungen." }
+                ] 
+            }
+        };
+
+</script><script src="documents.js"></script><script>const q=s=>document.querySelector(s), field=q('#find'),lang=q('#lang');
+q('#waves').innerHTML=Array.from({length:44},(_,i)=>'<path opacity="'+(.15+i/80)+'" d="M 0 '+(270+i*5)+' C 380 '+(470-i*8)+' 490 '+(i*10-290)+' 820 '+(i*4+112)+'"/>').join('');
+const labels={it:['Stampa','Cerca nel documento','Indice','Dati del documento','Sezioni trovate'],en:['Print','Search document','Contents','Document details','Sections found'],de:['Drucken','Im Dokument suchen','Inhalt','Dokumentdetails','Gefundene Abschnitte'],fr:['Imprimer','Rechercher dans le document','Sommaire','Détails du document','Sections trouvées'],es:['Imprimir','Buscar en el documento','Índice','Datos del documento','Secciones encontradas'],ro:['Tipărește','Caută în document','Cuprins','Datele documentului','Secțiuni găsite']};
+function render(){
+ const l=lang.value.toLowerCase(),d=db[l],b=bannerContent[l],t=labels[l];
+ document.documentElement.lang=l;document.title='InfoHorizon · '+b.title;
+ q('#print').textContent=t[0];field.placeholder=t[1];field.setAttribute('aria-label',t[1]);field.value='';
+ q('h1').textContent=b.title;q('#topics').innerHTML=b.cards.map(c=>`<div><b>${c.t}</b><p>${c.p}</p></div>`).join('');
+ q('aside').innerHTML='<div class="kicker">'+t[2]+'</div>'+d.folders.map((f,i)=>`<details ${i===0&&innerWidth>850?'open':''}><summary>${f.folderName}</summary>${f.sections.map(s=>`<a href="#${s.id}">${s.title}</a>`).join('')}</details>`).join('');
+ q('main').innerHTML=`<h2>${d.title}</h2><details><summary>${t[3]}</summary><dl>${d.meta.map(m=>`<dt>${m.label}</dt><dd>${m.value}</dd>`).join('')}</dl></details><div role="status" id="result"></div>`+d.folders.flatMap(f=>f.sections).map(s=>`<article class="clause-section" id="${s.id}"><h3>${s.title}</h3>${s.clauses.map(c=>`<section><h4><small>${c.num}</small>${c.subtitle}</h4><p>${c.text}</p></section>`).join('')}</article>`).join('');
+ field.oninput=()=>{
+ const str=field.value.trim().toLowerCase();let count=0;
+ document.querySelectorAll('article').forEach(el=>{
+ el.hidden=!el.textContent.toLowerCase().includes(str);if(!el.hidden) count++;
+ q('aside a[href="#'+el.id+'"]').hidden=el.hidden});
+ document.querySelectorAll('aside details').forEach((el,i)=>{el.hidden=!el.querySelector('a:not([hidden])');el.open=!!str||(!i&&innerWidth>850)});
+ q('#result').textContent=str?t[4]+' · '+count:'';
+ };
+}
+lang.onchange=()=>{history.replaceState(null,'',location.pathname);render()};
+function mark(){document.querySelectorAll('aside a').forEach(a=>{let match=a.hash===location.hash;a.classList.toggle('on',match);if(match)a.parentNode.open=true})}
+window.onhashchange=mark;
+lang.value='IT';for(const l in db)if(db[l].folders.some(f=>f.sections.some(s=>'#'+s.id===location.hash)))lang.value=l.toUpperCase();
+const requested=new URLSearchParams(location.search).get('lang')?.toLowerCase()
+if(Object.hasOwn(db,requested))lang.value=requested.toUpperCase()
+render();mark()
+if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView()
+</script><script type="module" src="./portal.js"></script>
+</body></html>
