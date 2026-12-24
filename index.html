@@ -16,12 +16,29 @@ h2{font-size:clamp(26px,3vw,42px);letter-spacing:-.05em;margin:40px 0 18px}
 article{border-top:1px solid #c5d4ea}article a{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-weight:600;gap:14px}article a:hover{color:#0064e7}
 #help{margin-top:40px;background:#d6eaff;padding:25px;border-radius:24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}#help button{background:#072759;color:white;border-radius:40px;padding:12px 20px}
 @media(max-width:850px){.cards{grid-template-columns:1fr 1fr}.row{gap:7px}.row a{display:none}.cards button{padding:16px}.cards b{font-size:16px}.cards svg{width:30px;margin-bottom:10px}#art{width:110%;right:-54%;opacity:.59}.intro{margin-top:48px}nav select,nav button{padding:7px 10px}nav{gap:6px}header{padding-inline:5%}main{width:90%}h1{font-size:clamp(40px,10vw,62px)}}
+
+.intro{margin-top:48px}h1{margin-bottom:22px}.intro p{max-width:530px;font-size:18px;color:#dcf4ff}
+.quick{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.quick>*{border:1px solid #ffffff60;padding:7px 15px;border-radius:22px;font-size:14px;background:#08275355}
+.quick>*:hover{background:#092a61}.paths{margin:28px 0 42px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.paths>div{border-radius:21px;padding:24px;background:#dfeafa;display:flex;flex-direction:column;align-items:start}.paths>div:nth-child(2){background:#cdf6ed}.paths>div:last-child{background:#112e67;color:white}.paths b{font-size:21px;letter-spacing:-.03em}.paths p{line-height:1.55}.paths a,.paths button{padding:0;margin-top:auto;text-decoration:underline;text-underline-offset:5px;font-weight:600}
+#results summary,#faq summary{cursor:pointer;list-style:none;padding:17px 0;display:flex;align-items:center;justify-content:space-between;font-weight:620;gap:14px}summary:after{content:'+';font-size:23px;color:#1658b0}details[open] summary:after{content:'−'}#results details,#faq details{border-top:1px solid #c5d4ea}#results p,#faq p{margin:0 0 18px;max-width:800px}#results a{display:inline-block;color:#085bc9;font-weight:600;margin-bottom:20px}#results details[open]{background:white;padding:0 20px;border-radius:16px}
+#results{scroll-margin:100px}.cards button{padding:20px}.cards svg{margin-bottom:10px}.cards span{font-size:14px;display:block;margin-top:6px}
+@media(max-width:780px){.paths{grid-template-columns:1fr;gap:10px}.intro p{font-size:16px}.cards button{padding:14px}.intro{margin-top:32px}.quick>*{font-size:13px;padding:6px 11px}.row button{white-space:nowrap}.cards span{font-size:12px}#art{opacity:.34}}
 </style></head>
 <body><header><svg id="art" viewBox="0 0 700 700" aria-hidden="true"><defs><linearGradient id="t"><stop stop-color="#28afff"/><stop offset=".54" stop-color="#a1fff1"/><stop offset="1" stop-color="#406bff"/></linearGradient></defs></svg>
-<nav><a href="./"><img src="horizon.png" alt="Horizon"></a><div class="row"><a id="library" href="archivio.html">Archivio completo ↗</a><select aria-label="Lingua" id="locale"><option>IT</option><option>EN</option><option>RO</option><option>ES</option><option>FR</option><option>DE</option></select><button data-portal>Accedi</button></div></nav>
+<nav><a href="./"><img src="horizon.png" alt="Horizon"></a><div class="row"><a id="library" href="archivio.html">Archivio completo →</a><select aria-label="Lingua" id="locale"><option>IT</option><option>EN</option><option>RO</option><option>ES</option><option>FR</option><option>DE</option></select><button data-portal>Accedi</button></div></nav>
 <div class="intro"><small>INFOHORIZON &nbsp; / &nbsp; HELP CENTER</small><h1>Come possiamo<br><em>aiutarti?</em></h1>
-<form class="search"><input type="search" aria-label="Cerca" placeholder="Cerca privacy, licenze, reti…" autocomplete="off"><button aria-label="Cerca">→</button></form></div></header>
-<main><div class="cards"></div><h2 aria-live="polite"></h2><div id="results"></div><div id="help"><a href="archivio.html">Archivio completo ↗</a><button data-portal>Accedi</button></div></main>
+<p id="subtitle">Trova un documento, recupera il tuo account o segui una richiesta già aperta.</p><form class="search"><input type="search" aria-label="Cerca" placeholder="Cerca privacy, licenze, reti…" autocomplete="off"><button aria-label="Cerca">→</button></form><div class="quick"><button data-portal data-topic="Assistenza">Richiedi assistenza →</button><a href="#faq">Domande frequenti ↓</a><a href="https://net-orion.it/#copertura">Copertura Orion →</a></div></div></header>
+<main><div class="cards"><a href="archivio.html">Consulta i documenti →</a></div>
+<div class="paths">
+<div><b>Account Horizon</b><p>Usa le credenziali di SB-Horizon Italia o Europa. Se hai dimenticato la password, scegli “Recupera password” nella finestra di accesso.</p><button data-portal data-topic="Assistenza">Gestisci account →</button></div>
+<div><b>Linea e consumi</b><p>Su Orion puoi controllare lo stato della tua linea e il consumo mensile aggiornato dallo staff.</p><a href="https://net-orion.it/">Apri Net Orion →</a></div>
+<div><b>Le tue richieste</b><p>Chiedi un documento o leggi la risposta dello staff. Nella tua area trovi lo storico delle richieste inviate da qui.</p><button data-portal data-topic="Documenti">Apri le richieste →</button></div>
+</div><h2 aria-live="polite"></h2><div id="results"></div><section id="faq"><h2>Domande frequenti</h2>
+<details><summary>Come recupero una risposta dello staff?</summary><p>Accedi al portale dove hai inviato la richiesta. Apri “Le mie richieste” e cerca il numero assegnato. Su InfoHorizon trovi le richieste relative a questo portale.</p></details>
+<details><summary>Come scarico una copia dei documenti?</summary><p>Apri l’archivio completo, scegli la lingua e seleziona Stampa. Dal menu della stampante scegli “Salva come PDF”.</p></details>
+<details><summary>Qual è il sito giusto per il mio Paese?</summary><p>Per i servizi italiani visita <a href="https://sb-horizon.it/"><u>SB-Horizon Italia</u></a>. Per gli altri Paesi visita <a href="https://sb-horizon.eu/"><u>Horizon Global</u></a>. Il portale USA è riservato alle connessioni statunitensi.</p></details>
+<details><summary>Come contatto la holding per una collaborazione?</summary><p>Apri <a href="https://sbrotto-holding.it/"><u>S. Brotto Holding</u></a>, accedi con il tuo account e scegli Partnership. Indica il settore e descrivi il progetto.</p></details></section>
+<div id="help"><a href="archivio.html">Archivio completo →</a><button data-portal>Accedi</button></div></main>
 <script src="documents.js"></script><script>
 const $=q=>document.querySelector(q),lang=$('#locale'),input=$('input')
 if(/^#sec-/.test(location.hash))location.replace('archivio.html'+location.hash)
@@ -36,14 +53,34 @@ let selected=-1
 function render(){
  const l=lang.value.toLowerCase(),t=copy[l],folders=db[l].folders,term=input.value.trim().toLowerCase()
  document.documentElement.lang=l
+ for(const el of document.querySelectorAll('#subtitle,.quick,.paths,#faq'))el.style.display=l==='it'&&!term&&selected<0?'':'none'
+ $('.cards').style.marginBottom='30px'
  $('h1').innerHTML=t[0]+'<br><em>'+t[1]+'</em>';input.placeholder=t[2]
  const url='archivio.html?lang='+l
- for(const a of document.querySelectorAll('#library,#help a')){a.href=url;a.textContent=t[3]+' ↗'}
- $('.cards').innerHTML=folders.map((f,i)=>'<button aria-pressed="'+(selected===i)+'"><svg viewBox="0 0 24 24"><path d="'+icons[i]+'"/></svg><b>'+t[4+i]+' ↘</b></button>').join('')
+ for(const a of document.querySelectorAll('#library,#help a')){a.href=url;a.textContent=t[3]+' →'}
+ $('.cards').innerHTML=folders.map((f,i)=>'<button aria-pressed="'+(selected===i)+'"><svg viewBox="0 0 24 24"><path d="'+icons[i]+'"/></svg><b>'+t[4+i]+' ↓</b><span>'+(l==='it'?['Società e lavoro','Licenze e dispositivi','Connettività e dati','Banca e normative'][i]:f.sections.map(x=>x.id.split('-').slice(1,3).join('.')).join(' · '))+'</span></button>').join('')
  document.querySelectorAll('.cards button').forEach((b,i)=>b.onclick=()=>{selected=selected===i?-1:i;input.value='';render();document.querySelectorAll('.cards button')[i].focus({preventScroll:true});$('h2').scrollIntoView({block:'nearest'})})
  const items=folders.flatMap((f,i)=>selected<0||selected===i?f.sections:[]).filter(s=>[s.title,...s.clauses.flatMap(c=>[c.subtitle,c.text,c.num])].join(' ').toLowerCase().includes(term))
- $('h2').textContent=(selected<0?t[3]:t[selected+4])+' · '+items.length
- $('#results').innerHTML=items.map(s=>'<article><a href="'+url+'#'+s.id+'">'+s.title+'<span>↗</span></a></article>').join('')
+ $('main>h2').textContent=(selected<0?t[3]:t[selected+4])+' · '+items.length
+ const results=$('#results')
+ results.replaceChildren()
+ const add=(parent,tag,text)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
+ if(!items.length){
+  add(results,'p',l==='it'?'Nessun risultato. Prova con un altro termine o consulta l’archivio completo.':t[3])
+  add(results,'a',t[3]+' →').href=url
+ }
+ for(const s of items){
+  const card=add(results,'details','')
+  add(card,'summary',s.title)
+  for(const clause of s.clauses){
+   const line=[clause.num,clause.subtitle,clause.text].join(' ')
+   const pos=line.toLowerCase().indexOf(term)
+   const start=Math.max(0,pos-60)
+   add(card,'p',(start?'…':'')+line.slice(start,start+225)+(line.length>start+225?'…':''))
+  }
+  add(card,'a',s.title+' →').href=url+'#'+s.id
+  if(term&&items.length===1)card.open=true
+ }
 }
 lang.onchange=()=>{selected=-1;input.value='';render()}
 input.oninput=()=>{selected=-1;render()}
@@ -51,4 +88,4 @@ $('form').onsubmit=e=>{e.preventDefault();$('h2').scrollIntoView()}
 const requested=new URLSearchParams(location.search).get('lang')?.toLowerCase()
 if(Object.hasOwn(copy,requested))lang.value=requested.toUpperCase()
 render()
-</script><script type="module" src="./portal.js"></script></body></html>
+</script><script type="module" src="./portal.js?v=help2"></script></body></html>
