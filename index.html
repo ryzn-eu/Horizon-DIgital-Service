@@ -7,7 +7,7 @@
 @media print{header,aside,input,footer,.hero svg{display:none}.layout{display:block}.hero{background:white;color:black}.hero .wrap{padding:10px 0}h3,h4{break-after:avoid}}
 </style><script defer src="./horizon-holidays.js"></script>
 </head>
-<body id="top"><header><a class="brand" href="#top"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#102743"/><path d="M8 7v18M24 7v18" stroke="white" stroke-width="3"/><path d="M4 20Q16 10 28 15" fill="none" stroke="#68e4c4" stroke-width="3"/></svg><b>Info<span>Horizon</span></b></a><nav><button onclick="print()" id="print"></button><select aria-label="Lingua / Language" id="lang"><option>IT</option><option>EN</option><option>RO</option><option>ES</option><option>FR</option><option>DE</option></select></nav></header>
+<body id="top"><header><a class="brand" href="#top"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#102743"/><path d="M8 7v18M24 7v18" stroke="white" stroke-width="3"/><path d="M4 20Q16 10 28 15" fill="none" stroke="#68e4c4" stroke-width="3"/></svg><b>Info<span>Horizon</span></b></a><nav><button type="button" data-portal style="cursor:pointer;border:none;background:#105467;color:white;border-radius:20px;padding:9px 14px;font:600 14px system-ui;white-space:nowrap">Accedi</button><button onclick="print()" id="print"></button><select aria-label="Lingua / Language" id="lang"><option>IT</option><option>EN</option><option>RO</option><option>ES</option><option>FR</option><option>DE</option></select></nav></header>
 <div class="hero"><svg viewBox="0 0 740 340" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" fill="none" stroke="#57c6b8" id="waves"></svg><div class="wrap"><div class="kicker">S.B. Global Horizon</div><h1></h1><input type="search" id="find"></div></div>
 <div class="wrap"><div id="topics"></div><div class="layout"><aside></aside><main></main></div><footer><a href="#top">↑ InfoHorizon</a></footer></div><script>
         const bannerContent = {
@@ -568,4 +568,5 @@ function mark(){document.querySelectorAll('aside a').forEach(a=>{let match=a.has
 window.onhashchange=mark;
 lang.value='IT';for(const l in db)if(db[l].folders.some(f=>f.sections.some(s=>'#'+s.id===location.hash)))lang.value=l.toUpperCase();
 render();mark()
-</script></body></html>
+</script><script type="module" src="./portal.js"></script>
+</body></html>
